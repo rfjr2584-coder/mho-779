@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>العروض - MedLink</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <!-- CSS مخصص -->
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="bg-light">
+
+<!-- ===================== Navbar ===================== -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">MedLink</a>
+
+    <!-- زر Hamburger على اليمين للشاشات الصغيرة -->
+    <button class="navbar-toggler ms-auto" type="button"
+      data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
+      aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- روابط Navbar أفقية للشاشات الكبيرة -->
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 d-none d-lg-flex">
+        <li class="nav-item"><a class="nav-link text-white" href="company-dashboard.html">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="company-orders.html">الطلبات</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="products.html">المنتجات</a></li>
+        <li class="nav-item"><a class="nav-link text-white active" href="offers.html">العروض</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="pharmacies.html">الصيدليات</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="analytics.html">التحليلات</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="company-profile.html">الملف الشخصي</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="../pages/index.html">تسجيل الخروج</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== Offcanvas للقائمة الجانبية على الشاشات الصغيرة ===================== -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">MedLink</h5>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+      <li class="nav-item"><a class="nav-link" href="company-dashboard.html">Dashboard</a></li>
+      <li class="nav-item"><a class="nav-link" href="company-orders.html">الطلبات</a></li>
+      <li class="nav-item"><a class="nav-link" href="products.html">المنتجات</a></li>
+      <li class="nav-item"><a class="nav-link active" href="offers.html">العروض</a></li>
+      <li class="nav-item"><a class="nav-link" href="pharmacies.html">الصيدليات</a></li>
+      <li class="nav-item"><a class="nav-link" href="analytics.html">التحليلات</a></li>
+      <li class="nav-item"><a class="nav-link" href="company-profile.html">الملف الشخصي</a></li>
+      <li class="nav-item"><a class="nav-link" href="../pages/index.html">تسجيل الخروج</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===================== المحتوى الرئيسي ===================== -->
+<div class="container-fluid mt-4">
+
+  <div class="row mb-3">
+    <div class="col">
+      <h3>العروض الحالية</h3>
+      <p>عرض جميع العروض الخاصة بالشركة مع إمكانية إدارة كل عرض بسهولة.</p>
+      <button class="btn btn-primary mb-3">إضافة عرض جديد</button>
+    </div>
+  </div>
+
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+
+    <!-- عرض 1 -->
+    <div class="col">
+      <div class="card h-100 text-center p-2">
+        <img src="images/offer1.jpg" class="card-img-top" alt="عرض الصيف">
+        <div class="card-body">
+          <h5 class="card-title">عرض الصيف</h5>
+          <p class="card-text">
+            وصف: خصم 20% على جميع الأدوية الصيفية.<br>
+            البداية: 01-06-2026<br>
+            النهاية: 30-06-2026<br>
+            الخصم: 20%
+          </p>
+          <button class="btn btn-warning btn-sm mb-1">تعديل</button>
+          <button class="btn btn-danger btn-sm mb-1">حذف</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- عرض 2 -->
+    <div class="col">
+      <div class="card h-100 text-center p-2">
+        <img src="images/offer2.jpg" class="card-img-top" alt="عرض الفيتامينات">
+        <div class="card-body">
+          <h5 class="card-title">عرض الفيتامينات</h5>
+          <p class="card-text">
+            وصف: خصم 15% على جميع الفيتامينات.<br>
+            البداية: 05-06-2026<br>
+            النهاية: 25-06-2026<br>
+            الخصم: 15%
+          </p>
+          <button class="btn btn-warning btn-sm mb-1">تعديل</button>
+          <button class="btn btn-danger btn-sm mb-1">حذف</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- عرض 3 -->
+    <div class="col">
+      <div class="card h-100 text-center p-2">
+        <img src="images/offer3.jpg" class="card-img-top" alt="عرض الأجهزة الطبية">
+        <div class="card-body">
+          <h5 class="card-title">عرض الأجهزة الطبية</h5>
+          <p class="card-text">
+            وصف: خصم 10% على جميع الأجهزة الطبية.<br>
+            البداية: 10-06-2026<br>
+            النهاية: 20-06-2026<br>
+            الخصم: 10%
+          </p>
+          <button class="btn btn-warning btn-sm mb-1">تعديل</button>
+          <button class="btn btn-danger btn-sm mb-1">حذف</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

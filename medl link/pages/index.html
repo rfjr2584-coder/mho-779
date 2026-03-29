@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول - MedLink</title>
+  <link href="../css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../pharmacy user/css/dashboard.css">
+</head>
+<body class="bg-light">
+
+<div class="container d-flex justify-content-center align-items-center" style="height: 100vh;">
+  <div class="card p-4 shadow-sm" style="width: 350px;">
+    <h4 class="text-center mb-3">تسجيل الدخول</h4>
+
+    <form id="indexForm">
+      <!-- اختيار نوع الحساب -->
+      <div class="mb-3">
+        <label for="accountType" class="form-label">نوع الحساب</label>
+        <select id="accountType" class="form-select" required>
+          <option value="">اختر نوع الحساب</option>
+          <option value="pharmacy">صيدلية</option>
+          <option value="company">شركة</option>
+        </select>
+      </div>
+
+      <!-- البريد الإلكتروني -->
+      <div class="mb-3">
+        <label for="email" class="form-label">البريد الإلكتروني</label>
+        <input type="email" id="email" class="form-control" placeholder="example@email.com" required>
+      </div>
+      <a href="forgot-password.html">هل نسيت كلمة المرور؟</a> <br><br>
+      <!-- كلمة المرور -->
+      <div class="mb-3">
+        <label for="password" class="form-label">كلمة المرور</label>
+        <input type="password" id="password" class="form-control" placeholder="********" required>
+      </div>
+
+      <!-- زر تسجيل الدخول -->
+      <button type="submit" class="btn btn-primary w-100">تسجيل الدخول</button>
+
+      <div class="mt-3 text-center">
+         
+        <a href="signup.html">إنشاء حساب جديد</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  // جافاسكريبت للتحقق من نوع الحساب
+  document.getElementById('indexForm').addEventListener('submit', function(e){
+    e.preventDefault(); // منع إعادة تحميل الصفحة
+
+    const accountType = document.getElementById('accountType').value;
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    // مثال: فقط التحقق من أن الحقول ليست فارغة
+    if(accountType && email && password){
+      if(accountType === 'pharmacy'){
+        window.location.href = '../pharmacy user/dashboard.html'; // صفحات الصيدليات
+      } else {
+        window.location.href = '../companies/company-dashboard.html'; // صفحات الشركات
+      }
+    } else {
+      alert('يرجى تعبئة جميع الحقول!');
+    }
+  });
+</script>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تفاصيل الشركة - MedLink</title>
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="bg-light">
+
+<!-- ================= Navbar ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">MedLink</a>
+    <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 d-none d-lg-flex">
+        <li class="nav-item"><a class="nav-link text-white" href="dashboard.html">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="companies-list.html">الشركات</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="orders.html">الطلبات</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="profile.html">الملف الشخصي</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="../pages/index.html">تسجيل الخروج</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= Offcanvas ================= -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">MedLink</h5>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+      <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+      <li class="nav-item"><a class="nav-link" href="companies-list.html">الشركات</a></li>
+      <li class="nav-item"><a class="nav-link" href="orders.html">الطلبات</a></li>
+      <li class="nav-item"><a class="nav-link" href="profile.html">الملف الشخصي</a></li>
+      <li class="nav-item"><a class="nav-link" href="../pages/index.html">تسجيل الخروج</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= المحتوى الرئيسي ================= -->
+<div class="container mt-4">
+
+  <!-- شعار الشركة واسمها -->
+  <div class="row mb-4 align-items-center">
+    <div class="col-md-3 text-center">
+      <img id="company-logo" src="" class="img-fluid rounded" alt="شعار الشركة">
+    </div>
+    <div class="col-md-9">
+      <h3 id="company-name"></h3>
+      <p id="company-desc"></p>
+      <div class="quick-btns">
+        <a href="#company-products" class="btn btn-primary">عرض المنتجات</a>
+        <a href="#company-offers" class="btn btn-success">العروض</a>
+        <a href="#contact" class="btn btn-warning text-white">تواصل مع المندوب</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- بانر الشركة -->
+  <div class="mb-4">
+    <img id="company-banner" src="" class="img-fluid rounded" alt="بانر الشركة">
+  </div>
+
+  <!-- المنتجات -->
+  <h5 id="company-products">المنتجات</h5>
+  <div class="row row-cols-1 row-cols-md-3 g-4 mb-4" id="products-list">
+    <!-- المنتجات ستُملأ هنا تلقائيًا -->
+  </div>
+
+  <!-- العروض -->
+  <h5 id="company-offers">العروض</h5>
+  <div class="row row-cols-1 row-cols-md-3 g-4 mb-4" id="offers-list">
+    <!-- العروض ستُملأ هنا تلقائيًا -->
+  </div>
+
+  <!-- تواصل مع المندوب -->
+  <h5 id="contact">تواصل مع المندوب</h5>
+  <p id="contact-info"></p>
+
+</div>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+
+<!-- ================= بيانات الشركات وجافاسكربت ================= -->
+<script>
+  // بيانات الشركات
+  const companies = {
+    1: {
+      name: "سبا فارما",
+      logo: "images/company-logo.png",
+      banner: "images/company-banner.jpg",
+      desc: "شركة رائدة في مجال الأدوية والمستلزمات الطبية.",
+      products: [
+        {name: "دواء أ", price: "$50", image: "images/product1.png"},
+        {name: "دواء ب", price: "$70", image: "images/product2.png"}
+      ],
+      offers: [
+        {title: "خصم 20% على المنتجات الجديدة"},
+        {title: "توصيل مجاني للطلبات الكبيرة"}
+      ],
+      contact: "للتواصل، يرجى الاتصال على 123456789 أو البريد الإلكتروني info@medlink.com"
+    },
+    2: {
+      name: "شركة الجمال",
+      logo: "images/company2-logo.png",
+      banner: "images/company2-banner.jpg",
+      desc: "توزيع الأدوية والمستلزمات الطبية على الصيدليات.",
+      products: [
+        {name: "دواء ج", price: "$60", image: "images/product3.png"},
+        {name: "دواء د", price: "$80", image: "images/product4.png"}
+      ],
+      offers: [
+        {title: "خصم 10% على المنتجات المميزة"},
+        {title: "شحن مجاني للطلبات فوق 100$"}
+      ],
+      contact: "للتواصل، يرجى الاتصال على 987654321 أو البريد الإلكتروني info@aljamal.com"
+    },
+    3: {
+      name: "شركة النور",
+      logo: "images/company3-logo.png",
+      banner: "images/company3-banner.jpg",
+      desc: "توفير الأدوية بأسعار تنافسية وخدمة سريعة.",
+      products: [
+        {name: "دواء هـ", price: "$55", image: "images/product5.png"},
+        {name: "دواء و", price: "$75", image: "images/product6.png"}
+      ],
+      offers: [
+        {title: "عرض خاص للمنتجات الموسمية"},
+        {title: "توصيل مجاني لجميع الطلبات"}
+      ],
+      contact: "للتواصل، يرجى الاتصال على 555555555 أو البريد الإلكتروني info@alnoor.com"
+    }
+  };
+
+  // دالة لقراءة id من الرابط
+  function getCompanyId() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('id') || 1; // القيمة الافتراضية 1 إذا لم يُحدد id
+  }
+
+  // ملء البيانات تلقائيًا
+  function loadCompanyData() {
+    const id = getCompanyId();
+    const company = companies[id];
+
+    if (!company) return;
+
+    document.getElementById("company-name").textContent = company.name;
+    document.getElementById("company-desc").textContent = company.desc;
+    document.getElementById("company-logo").src = company.logo;
+    document.getElementById("company-banner").src = company.banner;
+    document.getElementById("contact-info").textContent = company.contact;
+
+    // المنتجات
+    const productsList = document.getElementById("products-list");
+    productsList.innerHTML = "";
+    company.products.forEach(p => {
+      const card = document.createElement("div");
+      card.className = "col";
+      card.innerHTML = `
+        <div class="card shadow-sm h-100">
+          <img src="${p.image}" class="card-img-top p-3" alt="${p.name}">
+          <div class="card-body text-center">
+            <h6>${p.name}</h6>
+            <p>${p.price}</p>
+            <a href="#" class="btn btn-primary w-100">طلب سريع</a>
+          </div>
+        </div>
+      `;
+      productsList.appendChild(card);
+    });
+
+    // العروض
+    const offersList = document.getElementById("offers-list");
+    offersList.innerHTML = "";
+    company.offers.forEach(o => {
+      const card = document.createElement("div");
+      card.className = "col";
+      card.innerHTML = `
+        <div class="card shadow-sm h-100 p-3 text-center">
+          <h6>${o.title}</h6>
+        </div>
+      `;
+      offersList.appendChild(card);
+    });
+  }
+
+  // تحميل البيانات عند فتح الصفحة
+  window.onload = loadCompanyData;
+</script>
+
+</body>
+</html>

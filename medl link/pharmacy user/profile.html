@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الملف الشخصي - MedLink</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="bg-light">
+
+<!-- ===================== Navbar ===================== -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">MedLink</a>
+
+    <!-- زر Hamburger على اليمين -->
+    <button class="navbar-toggler ms-auto" type="button"
+      data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
+      aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 d-none d-lg-flex">
+        <li class="nav-item"><a class="nav-link text-white" href="dashboard.html">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="companies-list.html">الشركات</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="orders.html">الطلبات</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="profile.html">الملف الشخصي</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="../pages/index.html">تسجيل الخروج</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== Offcanvas للقائمة الجانبية ===================== -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">MedLink</h5>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+      <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+      <li class="nav-item"><a class="nav-link" href="companies-list.html">الشركات</a></li>
+      <li class="nav-item"><a class="nav-link" href="orders.html">الطلبات</a></li>
+      <li class="nav-item"><a class="nav-link" href="profile.html">الملف الشخصي</a></li>
+      <li class="nav-item"><a class="nav-link" href="../pages/index.html">تسجيل الخروج</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===================== محتوى الصفحة ===================== -->
+<div class="container-fluid mt-4">
+  <h3 class="mb-4">الملف الشخصي</h3>
+
+  <div class="row">
+    <!-- ------------------- معلومات الصيدلي ------------------- -->
+    <div class="col-md-4 mb-4">
+      <div class="card p-3 shadow-sm">
+        <h5 class="mb-3">معلومات الصيدلي</h5>
+        <p><strong>الاسم:</strong>صيدليات شلت محمد</p>
+        <p><strong>البريد الإلكتروني:</strong> mhmdbylt293@gmail.com</p>
+        <p><strong>رقم الهاتف:</strong> 123456789</p>
+        <p><strong>عنوان الصيدلية:</strong> شارع الصباحة، صنعاء</p>
+        <hr>
+        <button class="btn btn-warning w-100 mb-2" data-bs-toggle="modal" data-bs-target="#changePasswordModal">تغيير كلمة المرور</button>
+      </div>
+    </div>
+
+    <!-- ------------------- ملخص الطلبات الأخيرة ------------------- -->
+    <div class="col-md-8 mb-4">
+      <div class="card p-3 shadow-sm">
+        <h5 class="mb-3">الطلبات الأخيرة</h5>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle text-center">
+            <thead class="table-primary">
+              <tr>
+                <th>رقم الطلب</th>
+                <th>الشركة</th>
+                <th>المنتجات</th>
+                <th>المجموع الكلي</th>
+                <th>الحالة</th>
+                <th>تاريخ الطلب</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#001</td>
+                <td>سبا فارما</td>
+                <td>دواء أ × 10, دواء ب × 5</td>
+                <td>$150</td>
+                <td><span class="badge bg-warning text-dark">قيد التجهيز</span></td>
+                <td>2026-03-25</td>
+              </tr>
+              <tr>
+                <td>#002</td>
+                <td>سبا فارما</td>
+                <td>دواء ج × 20, مستحضر أ × 10</td>
+                <td>$300</td>
+                <td><span class="badge bg-info text-dark">تم الشحن</span></td>
+                <td>2026-03-24</td>
+              </tr>
+              <tr>
+                <td>#003</td>
+                <td>سبا فارما</td>
+                <td>دواء د × 15, فيتامينات × 10</td>
+                <td>$250</td>
+                <td><span class="badge bg-success text-white">تم التسليم</span></td>
+                <td>2026-03-23</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== Modal تغيير كلمة المرور ===================== -->
+<div class="modal fade" id="changePasswordModal" tabindex="-1" aria-labelledby="changePasswordModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="changePasswordModalLabel">تغيير كلمة المرور</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label for="currentPassword" class="form-label">كلمة المرور الحالية</label>
+            <input type="password" class="form-control" id="currentPassword" required>
+          </div>
+          <div class="mb-3">
+            <label for="newPassword" class="form-label">كلمة المرور الجديدة</label>
+            <input type="password" class="form-control" id="newPassword" required>
+          </div>
+          <div class="mb-3">
+            <label for="confirmPassword" class="form-label">تأكيد كلمة المرور</label>
+            <input type="password" class="form-control" id="confirmPassword" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">حفظ التغييرات</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

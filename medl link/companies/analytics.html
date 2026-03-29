@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحليلات الشركة - MedLink</title>
+ 
+  <!-- Bootstrap CSS -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+ 
+  <!-- Chart.js للرسوم البيانية -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-light">
+
+<!-- ===================== Navbar ===================== -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="company-dashboard.html">MedLink</a>
+
+    <!-- زر Hamburger على اليمين -->
+    <button class="navbar-toggler ms-auto" type="button"
+      data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
+      aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- روابط أفقية على الشاشات الكبيرة -->
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 d-none d-lg-flex">
+        <li class="nav-item"><a class="nav-link text-white" href="company-dashboard.html">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="company-orders.html">الطلبات</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="products.html">المنتجات</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="offers.html">العروض</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="pharmacies.html">الصيدليات</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="analytics.html">التحليلات</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="company-profile.html">الملف الشخصي</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="../pages/index.html">تسجيل الخروج</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== Offcanvas للقائمة الجانبية ===================== -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">MedLink</h5>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+      <li class="nav-item"><a class="nav-link" href="company-dashboard.html">Dashboard</a></li>
+      <li class="nav-item"><a class="nav-link" href="company-orders.html">الطلبات</a></li>
+      <li class="nav-item"><a class="nav-link" href="products.html">المنتجات</a></li>
+      <li class="nav-item"><a class="nav-link" href="offers.html">العروض</a></li>
+      <li class="nav-item"><a class="nav-link" href="pharmacies.html">الصيدليات</a></li>
+      <li class="nav-item"><a class="nav-link" href="analytics.html">التحليلات</a></li>
+      <li class="nav-item"><a class="nav-link" href="company-profile.html">الملف الشخصي</a></li>
+      <li class="nav-item"><a class="nav-link" href="../pages/index.html">تسجيل الخروج</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===================== المحتوى الرئيسي ===================== -->
+<div class="container-fluid mt-3">
+
+  <!-- 🟦 بطاقات ملخص الأداء -->
+  <div class="row g-4 mb-4">
+    <div class="col-md-3">
+      <div class="card shadow-sm p-3 text-center">
+        <h6>عدد الطلبات اليوم</h6>
+        <h3>125</h3>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm p-3 text-center">
+        <h6>إجمالي الأرباح</h6>
+        <h3>$8,560</h3>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm p-3 text-center">
+        <h6>عدد المنتجات</h6>
+        <h3>58</h3>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm p-3 text-center">
+        <h6>تقييم الشركة</h6>
+        <h3>⭐ 4.7</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🟩 الرسوم البيانية -->
+  <div class="row g-4 mb-4">
+    <div class="col-lg-6">
+      <div class="card shadow-sm p-3">
+        <h6>الطلبات حسب الشهر</h6>
+        <canvas id="ordersChart" height="200"></canvas>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card shadow-sm p-3">
+        <h6>الأرباح حسب الشهر</h6>
+        <canvas id="revenueChart" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🟨 أكثر المنتجات مبيعاً -->
+  <h5 class="mb-3">أكثر المنتجات مبيعاً</h5>
+  <div class="list-group mb-4">
+    <div class="list-group-item d-flex justify-content-between align-items-center">
+      دواء أ
+      <span class="badge bg-primary rounded-pill">120 طلب</span>
+    </div>
+    <div class="list-group-item d-flex justify-content-between align-items-center">
+      دواء ب
+      <span class="badge bg-primary rounded-pill">95 طلب</span>
+    </div>
+    <div class="list-group-item d-flex justify-content-between align-items-center">
+      دواء ج
+      <span class="badge bg-primary rounded-pill">80 طلب</span>
+    </div>
+    <div class="list-group-item d-flex justify-content-between align-items-center">
+      فيتامين أ
+      <span class="badge bg-primary rounded-pill">65 طلب</span>
+    </div>
+    <div class="list-group-item d-flex justify-content-between align-items-center">
+      معدات طبية
+      <span class="badge bg-primary rounded-pill">50 طلب</span>
+    </div>
+  </div>
+
+  <!-- 🟪 أكثر الصيدليات نشاطاً -->
+  <h5 class="mb-3">أكثر الصيدليات نشاطاً</h5>
+  <div class="list-group mb-4">
+    <div class="list-group-item d-flex justify-content-between align-items-center">
+      صيدلية النهار
+      <span class="badge bg-success rounded-pill">220 طلب</span>
+    </div>
+    <div class="list-group-item d-flex justify-content-between align-items-center">
+      صيدلية الغد
+      <span class="badge bg-success rounded-pill">190 طلب</span>
+    </div>
+    <div class="list-group-item d-flex justify-content-between align-items-center">
+      صيدلية المدينة
+      <span class="badge bg-success rounded-pill">160 طلب</span>
+    </div>
+    <div class="list-group-item d-flex justify-content-between align-items-center">
+      صيدلية السلام
+      <span class="badge bg-success rounded-pill">140 طلب</span>
+    </div>
+    <div class="list-group-item d-flex justify-content-between align-items-center">
+      صيدلية الرؤية
+      <span class="badge bg-success rounded-pill">120 طلب</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===================== Scripts ===================== -->
+<script src="js/bootstrap.bundle.min.js"></script>
+<script>
+  // 🟢 Chart.js
+  const ordersCtx = document.getElementById('ordersChart').getContext('2d');
+  const ordersChart = new Chart(ordersCtx, {
+    type: 'line',
+    data: {
+      labels: ['يناير','فبراير','مارس','أبريل','مايو','يونيو'],
+      datasets: [{
+        label: 'الطلبات',
+        data: [120, 150, 130, 170, 160, 180],
+        borderColor: '#0d6efd',
+        backgroundColor: 'rgba(13,110,253,0.2)',
+        tension: 0.3
+      }]
+    }
+  });
+
+  const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+  const revenueChart = new Chart(revenueCtx, {
+    type: 'bar',
+    data: {
+      labels: ['يناير','فبراير','مارس','أبريل','مايو','يونيو'],
+      datasets: [{
+        label: 'الأرباح ($)',
+        data: [2000, 2500, 2200, 2800, 3000, 3200],
+        backgroundColor: '#198754'
+      }]
+    }
+  });
+</script>
+</body>
+</html>

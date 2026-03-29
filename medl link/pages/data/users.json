@@ -1,0 +1,17 @@
+[
+    {
+      "type": "pharmacy",
+      "email": "pharmacy1@example.com",
+      "password": "123456"
+    },
+    {
+      "type": "company",
+      "email": "company1@example.com",
+      "password": "abcdef"
+    },
+    {
+      "type": "pharmacy",
+      "email": "pharmacy2@example.com",
+      "password": "pass123"
+    }
+  ]

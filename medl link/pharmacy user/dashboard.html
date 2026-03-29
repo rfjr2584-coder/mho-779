@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم الصيدلية - MedLink</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <!-- CSS مخصص -->
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="bg-light">
+
+<!-- ===================== Navbar ===================== -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">MedLink</a>
+
+    <!-- زر Hamburger على اليمين للشاشات الصغيرة -->
+    <button class="navbar-toggler ms-auto" type="button"
+      data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
+      aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- روابط Navbar للشاشات الكبيرة -->
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 d-none d-lg-flex">
+        <li class="nav-item"><a class="nav-link text-white" href="dashboard.html">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="companies-list.html">الشركات</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="orders.html">الطلبات</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="profile.html">الملف الشخصي</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="../pages/index.html">تسجيل الخروج</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== Offcanvas للقائمة الجانبية ===================== -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">MedLink</h5>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+      <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+      <li class="nav-item"><a class="nav-link" href="companies-list.html">الشركات</a></li>
+      <li class="nav-item"><a class="nav-link" href="orders.html">الطلبات</a></li>
+      <li class="nav-item"><a class="nav-link" href="profile.html">الملف الشخصي</a></li>
+      <li class="nav-item"><a class="nav-link" href="../pages/index.html">تسجيل الخروج</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===================== المحتوى الرئيسي ===================== -->
+<div class="container-fluid mt-3">
+
+  <!-- ------------------ بطاقات الإحصائيات ------------------ -->
+  <div class="row g-4 mb-4">
+    <div class="col-md-4">
+      <div class="card text-center shadow-sm p-3">
+        <h6>عدد الطلبات</h6>
+        <h3>25</h3>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center shadow-sm p-3">
+        <h6>الطلبات المكتملة</h6>
+        <h3>18</h3>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center shadow-sm p-3">
+        <h6>إجمالي المبلغ</h6>
+        <h3>$1230</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- ------------------ آخر الطلبات ------------------ -->
+  <h5>آخر الطلبات</h5>
+  <div class="table-responsive mb-4">
+    <table class="table table-striped table-bordered shadow-sm">
+      <thead class="table-primary">
+        <tr>
+          <th>رقم الطلب</th>
+          <th>الشركة</th>
+          <th>التاريخ</th>
+          <th>الحالة</th>
+          <th>المجموع</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>001</td>
+          <td>سبا فارما</td>
+          <td>2026-03-12</td>
+          <td><span class="badge bg-success">مكتمل</span></td>
+          <td>$150</td>
+        </tr>
+        <tr>
+          <td>002</td>
+          <td>شركة الجمال</td>
+          <td>2026-03-10</td>
+          <td><span class="badge bg-warning">قيد التجهيز</span></td>
+          <td>$200</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ------------------ الشركات المتاحة ------------------ -->
+  <h5>الشركات المتاحة للطلب</h5>
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="col">
+      <div class="card shadow-sm h-100 text-center p-3">
+        <img src="images/company-logo.png" class="card-img-top p-3" alt="سبا فارما">
+        <h6>سبا فارما</h6>
+        <a href="company-details.html?id=1" class="btn btn-primary mt-2 w-100">زيارة الشركة</a>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card shadow-sm h-100 text-center p-3">
+        <img src="images/company2-logo.png" class="card-img-top p-3" alt="شركة الجمال">
+        <h6>شركة الجمال</h6>
+        <a href="company-details.html?id=2" class="btn btn-primary mt-2 w-100">زيارة الشركة</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

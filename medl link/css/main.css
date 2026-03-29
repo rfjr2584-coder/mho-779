@@ -1,0 +1,23 @@
+/* ======================================
+   التنسيقات العامة للموقع
+====================================== */
+
+body {
+    font-family: "Tajawal", sans-serif;
+    background: #f4f6f9;
+  }
+  
+  h1, h2, h3, h4 {
+    font-weight: 600;
+  }
+  
+  /* جميع الأزرار مستديرة قليلاً */
+  .btn {
+    border-radius: 8px;
+  }
+  
+  /* البطاقات العامة */
+  .card {
+    border: none;
+    border-radius: 15px;
+  }

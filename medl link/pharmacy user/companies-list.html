@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قائمة الشركات - MedLink</title>
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="bg-light">
+
+<!-- ================= Navbar ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">MedLink</a>
+    <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 d-none d-lg-flex">
+        <li class="nav-item"><a class="nav-link text-white" href="dashboard.html">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="companies-list.html">الشركات</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="orders.html">الطلبات</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="profile.html">الملف الشخصي</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="../pages/index.html">تسجيل الخروج</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= Offcanvas للقائمة الجانبية ================= -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">MedLink</h5>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+      <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+      <li class="nav-item"><a class="nav-link" href="companies-list.html">الشركات</a></li>
+      <li class="nav-item"><a class="nav-link" href="orders.html">الطلبات</a></li>
+      <li class="nav-item"><a class="nav-link" href="profile.html">الملف الشخصي</a></li>
+      <li class="nav-item"><a class="nav-link" href="../pages/index.html">تسجيل الخروج</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= المحتوى الرئيسي ================= -->
+<div class="container mt-4">
+
+  <h3 class="mb-4">الشركات المتاحة</h3>
+
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+
+    <!-- بطاقة شركة 1 -->
+    <div class="col">
+      <div class="card shadow-sm h-100 text-center p-3">
+        <img src="images/company-logo.png" class="card-img-top mb-3" alt="سبا فارما">
+        <h5>سبا فارما</h5>
+        <p>شركة رائدة في مجال الأدوية والمستلزمات الطبية.</p>
+        <a href="company-details.html?id=1" class="btn btn-primary w-100 mt-2">عرض التفاصيل</a>
+      </div>
+    </div>
+
+    <!-- بطاقة شركة 2 -->
+    <div class="col">
+      <div class="card shadow-sm h-100 text-center p-3">
+        <img src="images/company2-logo.png" class="card-img-top mb-3" alt="شركة الجمال">
+        <h5>شركة الجمال</h5>
+        <p>توزيع الأدوية والمستلزمات الطبية على الصيدليات.</p>
+        <a href="company-details.html?id=2" class="btn btn-primary w-100 mt-2">عرض التفاصيل</a>
+      </div>
+    </div>
+
+    <!-- بطاقة شركة 3 -->
+    <div class="col">
+      <div class="card shadow-sm h-100 text-center p-3">
+        <img src="images/company3-logo.png" class="card-img-top mb-3" alt="شركة النور">
+        <h5>شركة النور</h5>
+        <p>توفير الأدوية بأسعار تنافسية وخدمة سريعة.</p>
+        <a href="company-details.html?id=3" class="btn btn-primary w-100 mt-2">عرض التفاصيل</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
